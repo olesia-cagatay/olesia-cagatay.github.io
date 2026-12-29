@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f3ef">
+<title>Olesia & Cagatay — Wedding</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f3ef;color:#222;font-family:Montserrat,sans-serif;font-weight:300}
+button{font:inherit}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:25px 20px 35px;position:relative;background:#dedbd5;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#0005,#0002 35%,#0008),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover;filter:grayscale(100%)}
+.hero>*{position:relative;color:white}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:3px}
+.languages{display:flex;gap:12px}
+.languages button{background:none;border:0;color:white;opacity:.65;font-size:11px;cursor:pointer;padding:5px}
+.languages button.active{opacity:1;border-bottom:1px solid white}
+.monogram{font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:5px}
+.hero-center{margin:auto 0;padding:55px 0}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase}
+.names{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(55px,12vw,105px);line-height:.95;margin:25px 0}
+.amp{font-style:italic;font-size:.8em}
+.date{font-size:12px;letter-spacing:5px;margin-top:35px}
+.location{font-size:10px;letter-spacing:3px;margin-top:17px}
+.scroll{font-size:9px;letter-spacing:4px}
+section{padding:90px 22px;text-align:center}
+.kicker{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#888}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,8vw,60px);font-weight:300;margin:18px 0 25px}
+.intro{max-width:540px;margin:auto;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.6;color:#555}
+.rule{width:45px;height:1px;background:#aaa;margin:35px auto}
+.countdown{display:flex;justify-content:center;gap:clamp(12px,5vw,40px);margin:35px auto 0}
+.unit strong{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(35px,8vw,55px);font-weight:300}
+.unit span{font-size:9px;letter-spacing:2px;color:#888}
+.details{background:#eae7e1}
+.detail-grid{max-width:750px;margin:35px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.detail{padding:25px 10px;border-top:1px solid #c8c3bb;border-bottom:1px solid #c8c3bb}
+.detail h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px}
+.detail p{font-size:12px;line-height:2;color:#666}
+a{color:inherit}
+.maplink{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:2px;text-decoration:none;border-bottom:1px solid #888;padding-bottom:5px}
+.note{max-width:480px;margin:25px auto;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.6;color:#666}
+footer{background:#222;color:#eee;padding:65px 20px;text-align:center}
+footer .names{font-size:55px;margin:15px}
+footer p{font-size:9px;letter-spacing:3px}
+@media(max-width:520px){.detail-grid{grid-template-columns:1fr;gap:18px}section{padding:70px 20px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <div class="monogram">O & C</div>
+    <div class="languages">
+      <button class="active" onclick="setLang('en')">EN</button>
+      <button onclick="setLang('ru')">RU</button>
+      <button onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+  <div class="hero-center">
+    <div class="eyebrow" data-i="eyebrow">TOGETHER WITH OUR FAMILIES</div>
+    <h1 class="names">Olesia <span class="amp">&</span><br>Cagatay</h1>
+    <div class="date">13 · 06 · 2027</div>
+    <div class="location" data-i="location">ISTANBUL · TÜRKİYE</div>
+  </div>
+  <div class="scroll" data-i="scroll">A DAY TO REMEMBER ↓</div>
+</header>
+
+<section>
+  <div class="kicker" data-i="welcome">OUR WEDDING DAY</div>
+  <h2 data-i="heading">Forever begins here</h2>
+  <p class="intro" data-i="intro">Two lives, two stories, one beautiful journey. We would be delighted to celebrate this special day with you.</p>
+  <div class="rule"></div>
+  <div class="kicker" data-i="countlabel">COUNTING DOWN TO FOREVER</div>
+  <div class="countdown">
+    <div class="unit"><strong id="days">000</strong><span data-i="days">DAYS</span></div>
+    <div class="unit"><strong id="hours">00</strong><span data-i="hours">HOURS</span></div>
+    <div class="unit"><strong id="minutes">00</strong><span data-i="minutes">MINUTES</span></div>
+    <div class="unit"><strong id="seconds">00</strong><span data-i="seconds">SECONDS</span></div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="kicker" data-i="details">THE CELEBRATION</div>
+  <h2 data-i="whenwhere">When & Where</h2>
+  <div class="detail-grid">
+    <div class="detail">
+      <h3 data-i="ceremony">The Wedding</h3>
+      <p>13 June 2027<br>İstanbul, Türkiye</p>
+    </div>
+    <div class="detail">
+      <h3 data-i="venue">Our Venue</h3>
+      <p>Beylikdüzü Atatürk<br>Öğretmenevi</p>
+      <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Beylikd%C3%BCz%C3%BC+Atat%C3%BCrk+%C3%96%C4%9Fretmenevi" data-i="map">VIEW ON MAP ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker" data-i="withlove">WITH LOVE</div>
+  <h2 data-i="see">We can't wait to see you</h2>
+  <p class="note" data-i="note">Your presence will make our celebration even more meaningful. We look forward to sharing an unforgettable day with you.</p>
+  <div class="rule"></div>
+  <div class="kicker">OLESIA & CAGATAY · 13.06.2027</div>
+</section>
+
+<footer>
+  <div class="kicker" data-i="forever">AND SO OUR FOREVER BEGINS</div>
+  <div class="names">Olesia <span class="amp">&</span> Cagatay</div>
+  <p>ISTANBUL · 2027</p>
+</footer>
+
+<script>
+const translations={
+en:{
+eyebrow:"TOGETHER WITH OUR FAMILIES",location:"ISTANBUL · TÜRKİYE",scroll:"A DAY TO REMEMBER ↓",
+welcome:"OUR WEDDING DAY",heading:"Forever begins here",
+intro:"Two lives, two stories, one beautiful journey. We would be delighted to celebrate this special day with you.",
+countlabel:"COUNTING DOWN TO FOREVER",days:"DAYS",hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",
+details:"THE CELEBRATION",whenwhere:"When & Where",ceremony:"The Wedding",venue:"Our Venue",map:"VIEW ON MAP ↗",
+withlove:"WITH LOVE",see:"We can't wait to see you",note:"Your presence will make our celebration even more meaningful. We look forward to sharing an unforgettable day with you.",forever:"AND SO OUR FOREVER BEGINS"
+},
+ru:{
+eyebrow:"ВМЕСТЕ С НАШИМИ СЕМЬЯМИ",location:"СТАМБУЛ · ТУРЦИЯ",scroll:"ДЕНЬ, КОТОРЫЙ МЫ ЗАПОМНИМ ↓",
+welcome:"НАШ СВАДЕБНЫЙ ДЕНЬ",heading:"Здесь начинается наша вечность",
+intro:"Две жизни, две истории и одно прекрасное путешествие. Будем счастливы разделить этот особенный день вместе с вами.",
+countlabel:"ДО НАШЕЙ ВСТРЕЧИ ОСТАЛОСЬ",days:"ДНЕЙ",hours:"ЧАСОВ",minutes:"МИНУТ",seconds:"СЕКУНД",
+details:"НАШ ПРАЗДНИК",whenwhere:"Когда и где",ceremony:"Свадьба",venue:"Место проведения",map:"ПОСМОТРЕТЬ НА КАРТЕ ↗",
+withlove:"С ЛЮБОВЬЮ",see:"Будем рады вас видеть",note:"Ваше присутствие сделает наш праздник ещё более особенным. С нетерпением ждём встречи с вами.",forever:"И ТАК НАЧИНАЕТСЯ НАША ВЕЧНОСТЬ"
+},
+tr:{
+eyebrow:"AİLELERİMİZLE BİRLİKTE",location:"İSTANBUL · TÜRKİYE",scroll:"UNUTULMAZ BİR GÜN ↓",
+welcome:"DÜĞÜN GÜNÜMÜZ",heading:"Sonsuzluğumuz burada başlıyor",
+intro:"İki hayat, iki hikâye ve tek güzel yolculuk. Bu özel günümüzü sizinle kutlamaktan mutluluk duyarız.",
+countlabel:"SONSUZLUĞA GERİ SAYIM",days:"GÜN",hours:"SAAT",minutes:"DAKİKA",seconds:"SANİYE",
+details:"KUTLAMAMIZ",whenwhere:"Ne Zaman ve Nerede",ceremony:"Düğün",venue:"Düğün Mekânımız",map:"HARİTADA GÖR ↗",
+withlove:"SEVGİYLE",see:"Sizi görmeyi sabırsızlıkla bekliyoruz",note:"Varlığınız bu özel günümüzü daha da anlamlı kılacak. Sizinle unutulmaz bir gün paylaşmayı diliyoruz.",forever:"SONSUZLUĞUMUZ BAŞLIYOR"
+}
+};
+function setLang(lang){
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-i]").forEach(el=>{
+const key=el.getAttribute("data-i");
+if(translations[lang][key])el.textContent=translations[lang][key];
+});
+document.querySelectorAll(".languages button").forEach(b=>b.classList.toggle("active",b.textContent.toLowerCase()===lang));
+}
+function updateCountdown(){
+const target=new Date("2027-06-13T00:00:00+03:00").getTime();
+let diff=Math.max(0,target-Date.now());
+const values={
+days:Math.floor(diff/86400000),
+hours:Math.floor(diff%86400000/3600000),
+minutes:Math.floor(diff%3600000/60000),
+seconds:Math.floor(diff%60000/1000)
+};
+["days","hours","minutes","seconds"].forEach(k=>{
+document.getElementById(k).textContent=String(values[k]).padStart(k==="days"?3:2,"0");
+});
+}
+updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
